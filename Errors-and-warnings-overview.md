@@ -134,7 +134,7 @@ namespace again. To avoid throwing, use `setDiffxOptions({ devtools: true })`.
 
 If running with `setDiffxOptions({ devtools: true })`, running `createState(namespace)` with the same `namespace`
 multiple times will trigger a replacement of the state. This is to allow it to work with hot reload, but also to notify
-in case it was unintended. See [core-14](##core-14) for more info.
+in case it was unintended. See [core-14](#core-14) for more info.
 
 ## core-16
 
