@@ -1,10 +1,10 @@
 # Errors and warnings overview
 
-## dx-10
+## core-10
 lalala
 
-## dx-11
+## core-11
 lolol
 
-## dx-12
+## core-12
 fajoir
