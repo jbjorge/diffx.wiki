@@ -1,4 +1,4 @@
 # Errors and warnings overview
 
-## DX10
+## dx-10
 lalala
