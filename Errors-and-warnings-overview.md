@@ -132,19 +132,39 @@ namespace again. To avoid throwing, use `setDiffxOptions({ devtools: true })`.
 
 ## core-15
 
-export const replacingStateForNamespace = namespace
-=> `[diffx] Replacing the state for "${namespace}".\nhttps://github.com/jbjorge/diffx/wiki/Errors-and-warnings-overview#core-15`
-;
+If running with `setDiffxOptions({ devtools: true })`, running `createState(namespace)` with the same `namespace`
+multiple times will trigger a replacement of the state. This is to allow it to work with hot reload, but also to notify
+in case it was unintended. See [core-14](##core-14) for more info.
 
-export const missingReason = '[diffx] setState(reason, mutatorFunc) - reason must be a string.\nhttps:
-//github.com/jbjorge/diffx/wiki/Errors-and-warnings-overview#core-16';
+## core-16
 
-export const missingMutatorFunc = '[diffx] setState(reason, mutatorFunc) - mutatorFunc must be a function.\nhttps:
-//github.com/jbjorge/diffx/wiki/Errors-and-warnings-overview#core-17';
+The first argument provided to `setState()` must be of type `string`, explaining why the state will be changed.
 
-export const pausedStateMessage = reason
-=> `[diffx] State is paused, skipped processing of "${reason}".\nhttps://github.com/jbjorge/diffx/wiki/Errors-and-warnings-overview#core-18`
-;
+## core-17
 
-export const missingOnErrorHandler = '[diffx] setStateAsync() threw an error, but no error handler was provided.\nhttps:
-//github.com/jbjorge/diffx/wiki/Errors-and-warnings-overview#core-19\nThe error was:';
+The second argument provided to `setState()` must be of type `function`, wrapping changes to the state.
+
+```javascript
+setState('incrementing the counter', () => {
+    state1.counter++;
+})
+```
+
+## core-18
+
+The state has been paused (possibly by selecting a state in the Diffx devtools). Changes to the state are ignored
+and logged to the console while paused.
+
+## core-19
+
+The mutatorFunc provided in `setState(reason, mutatorFunc)` returned a `Promise` that threw an error.  
+To catch the error, an error handler needs to be provided.
+
+```javascript
+setState(
+	'Testing an asynchronous throw',
+    () => new Promise(() => { throw new Error('I am a promise that threw'); }),
+    () => {}, // <-- onSuccess
+    error => { /* do something when the error occurs */ }
+);
+```
