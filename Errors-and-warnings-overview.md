@@ -15,8 +15,8 @@ setState(
         const value = await fetchSomeData();
         return (value % 3 === 0) ? 'hello' : 'howdy';
     },
-    value => state1.greeting = value, // <-- onDone handler
-    error => state1.errors.push(error.message) // <-- onError handler
+    value => { state1.greeting = value }, // <-- onDone handler
+    error => { state1.errors.push(error.message) } // <-- onError handler
 );
 ```
 
@@ -45,7 +45,7 @@ setState('reason', () => state1.counter++);
 setState(
     'reason',
     () => Promise.resolve(state1.counter + 1),
-    newCount => state1.counter = newCount
+    newCount => { state1.counter = newCount }
 )
 ```
 
@@ -71,8 +71,8 @@ setState(
         const value = await fetchSomeData();
         return (value % 3 === 0) ? 'hello' : 'howdy';
     },
-    value => state1.greeting = value, // <-- onDone handler
-    error => state1.errors.push(error.message) // <-- onError handler
+    value => { state1.greeting = value }, // <-- onDone handler
+    error => { state1.errors.push(error.message) } // <-- onError handler
 );
 ```
 
@@ -98,8 +98,8 @@ setState(
         state1.requestCount++; // <-- state changed after await
         return (value % 3 === 0) ? 'hello' : 'howdy';
     },
-    value => state1.greeting = value, // <-- onDone handler
-    error => state1.errors.push(error.message) // <-- onError handler
+    value => { state1.greeting = value }, // <-- onDone handler
+    error => { state1.errors.push(error.message) } // <-- onError handler
 )
 ```
 
@@ -145,9 +145,7 @@ The first argument provided to `setState()` must be of type `string`, explaining
 The second argument provided to `setState()` must be of type `function`, wrapping changes to the state.
 
 ```javascript
-setState('incrementing the counter', () => {
-    state1.counter++;
-})
+setState('incrementing the counter', () => state1.counter++);
 ```
 
 ## core-18
@@ -163,13 +161,9 @@ To catch the error, an error handler needs to be provided.
 ```javascript
 setState(
     'Testing an asynchronous throw',
-    () => new Promise(() => {
-        throw new Error('I am a promise that threw');
-    }),
-    () => {
-    }, // <-- onSuccess
-    error => { /* do something when the error occurs */
-    }
+    () => new Promise(() => { throw new Error('I am a promise that threw'); }),
+    () => {}, // <-- onSuccess
+    error => { /* do something when the error occurs */ }
 );
 ```
 
@@ -193,5 +187,5 @@ watchState(
             setState('increment counter', () => state1.counter++);
         }
     }
-)
+);
 ```
