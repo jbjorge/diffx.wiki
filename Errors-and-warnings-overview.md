@@ -152,8 +152,8 @@ setState('incrementing the counter', () => {
 
 ## core-18
 
-The state has been paused (possibly by selecting a state in the Diffx devtools). Changes to the state are ignored
-and logged to the console while paused.
+The state has been paused (possibly by selecting a state in the Diffx devtools). Changes to the state are ignored and
+logged to the console while paused.
 
 ## core-19
 
@@ -162,9 +162,36 @@ To catch the error, an error handler needs to be provided.
 
 ```javascript
 setState(
-	'Testing an asynchronous throw',
-    () => new Promise(() => { throw new Error('I am a promise that threw'); }),
-    () => {}, // <-- onSuccess
-    error => { /* do something when the error occurs */ }
+    'Testing an asynchronous throw',
+    () => new Promise(() => {
+        throw new Error('I am a promise that threw');
+    }),
+    () => {
+    }, // <-- onSuccess
+    error => { /* do something when the error occurs */
+    }
 );
+```
+
+## core-20
+
+This error occurs when `setState()` is nested inside `setState()` until it reaches the `maxNestingDepth` set
+in `setDiffxOptions({ maxNestingDepth: <integer> })` (default is 100).
+
+Reaching the max nesting depth is usually caused by `watchState` calling `setState` which in turn triggers `watchState`
+again, resulting in a loop.
+
+```javascript
+const state1 = createState('my state', { counter: 0 });
+
+// this will result in a loop
+watchState(
+    () => state1.counter,
+    {
+        emitInitialValue: true,
+        onEachSetState: newValue => {
+            setState('increment counter', () => state1.counter++);
+        }
+    }
+)
 ```
