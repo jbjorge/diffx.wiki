@@ -189,3 +189,18 @@ watchState(
     }
 );
 ```
+
+## core-21
+
+This error occurs when persistence has been enabled globally
+```javascript
+setDiffxOptions({ persistence: true })
+```
+or for a specific state
+```javascript
+createState(namespace, initialState, { persistence: true })
+```
+without specifying `{ persistenceLocation }`.
+
+The persistenceLocation is expected to have the same API as `localStorage`/`sessionStorage`,
+and is used by Diffx to persist the state.
